@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-edv-canvas: #FFFFFF;
+  --color-edv-subtle: #F6F8FB;
+  --color-edv-rail: #F1F4F9;
+  --color-edv-muted: #EEF2F7;
+  --color-edv-border: #E3E8F0;
+  --color-edv-border-strong: #CBD5E1;
+  --color-edv-ink: #0B1324;
+  --color-edv-secondary: #42526B;
+  --color-edv-meta: #64748B;
+  --color-edv-brand: #1D4ED8;
+  --color-edv-brand-hover: #1E40AF;
+  --color-edv-brand-deep: #172554;
+  --color-edv-brand-soft: #EFF6FF;
+  --color-edv-brand-border: #BFDBFE;
+}
+
+:root {
+  --edv-canvas: #FFFFFF;
+  --edv-canvas-subtle: #F6F8FB;
+  --edv-surface-rail: #F1F4F9;
+  --edv-surface-muted: #EEF2F7;
+  --edv-border: #E3E8F0;
+  --edv-border-strong: #CBD5E1;
+  --edv-ink-primary: #0B1324;
+  --edv-ink-secondary: #42526B;
+  --edv-ink-muted: #64748B;
+  --edv-brand: #1D4ED8;
+  --edv-brand-hover: #1E40AF;
+  --edv-brand-deep: #172554;
+  --edv-brand-soft: #EFF6FF;
+  --edv-brand-border: #BFDBFE;
+  --edv-shadow-stage: 0 1px 2px rgba(11, 19, 36, 0.04), 0 14px 36px -16px rgba(11, 19, 36, 0.12);
+  --edv-shadow-popover: 0 4px 12px -2px rgba(11, 19, 36, 0.08), 0 18px 40px -12px rgba(11, 19, 36, 0.14);
+  --ease-edv-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--edv-ink-primary);
+    background-color: var(--edv-canvas);
+    caret-color: var(--edv-brand);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mobile iOS Safari focus-zoom prevention (>= 16px on coarse mobile viewports) */
+@media (max-width: 639px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+*:focus-visible {
+  outline: 2px solid var(--edv-brand);
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: var(--edv-brand-soft);
+  color: var(--edv-brand);
+}
+
+/* Subtle pure-CSS shimmer adapted from ui-main */
+@keyframes edv-shimmer-sweep {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.edv-text-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    var(--edv-ink-secondary) 0%,
+    var(--edv-ink-secondary) 38%,
+    var(--edv-brand) 50%,
+    var(--edv-ink-secondary) 62%,
+    var(--edv-ink-secondary) 100%
+  );
+  background-size: 240% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: edv-shimmer-sweep 1.8s linear infinite;
+}
+
+/* Pure-CSS GPU BorderBeam adapted from magicui-main */
+@keyframes edv-border-beam {
+  0% {
+    offset-distance: 0%;
+  }
+  100% {
+    offset-distance: 100%;
+  }
+}
+
+.edv-border-beam-track {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1.5px solid transparent;
+  mask-clip: padding-box, border-box;
+  -webkit-mask-clip: padding-box, border-box;
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(transparent, transparent), linear-gradient(#000, #000);
+  -webkit-mask-image: linear-gradient(transparent, transparent), linear-gradient(#000, #000);
+}
+
+.edv-border-beam-runner {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  offset-path: rect(0 auto auto 0 round 14px);
+  background: radial-gradient(circle at center, rgba(29, 78, 216, 0.72), rgba(29, 78, 216, 0.12) 60%, transparent 75%);
+  animation: edv-border-beam 7s linear infinite;
+}
+
+/* Custom subtle scrollbars for sidebars and palettes */
+.edv-scroll-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.edv-scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.edv-scroll-thin::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+.edv-scroll-thin::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .edv-text-shimmer {
+    background-image: none;
+    color: var(--edv-brand);
+    -webkit-background-clip: initial;
+    background-clip: initial;
+  }
+
+  .edv-border-beam-track {
+    display: none;
+  }
+}
+
+@media print {
+  header,
+  aside,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+}

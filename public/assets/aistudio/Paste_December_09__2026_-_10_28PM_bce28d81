@@ -1,0 +1,833 @@
+# EDVIQUE — UI-FIRST IMPLEMENTATION MASTER PROMPT
+
+## Objective
+
+Build the complete **EDVIQUE front-end UI** as a premium, responsive, navigable web application containing the **exact 32 screens** already registered in the supplied V2 HTML prototype.
+
+This is the first implementation stage of the product: deliver the full user interface and realistic front-end demo workflows before connecting a production backend, database, authentication provider, AI service, payments, or real-time infrastructure.
+
+The result must look like a carefully art-directed, production-quality SaaS product—not a generic AI-generated dashboard, an off-the-shelf admin template, or ten reference websites stitched together.
+
+**Do not start coding until you have inspected the product sources, all supplied visual references, and all ten design-DNA JSON files.** Complete the three execution phases below in order. Do not stop after the audit or ask for approval between phases; proceed through implementation and QA unless a real blocker prevents progress. Do not invent missing source content. Report blockers honestly.
+
+---
+
+# 0. PROJECT DIRECTORY AND SOURCE FILES
+
+The project folder is expected to be:
+
+```text
+E:\Edvique\
+│
+├── Reference\
+│   ├── 01_Mobbin\
+│   ├── 02_Discord\
+│   ├── 03_Apple\
+│   ├── 04_Presentations_AI\
+│   ├── 05_Spline\
+│   ├── 06_Notion\
+│   ├── 07_Stripe\
+│   ├── 08_Circle\
+│   ├── 09_Pitch\
+│   └── 10_EZ_Agent\
+│       (The actual nesting may differ. Discover it recursively.)
+│
+├── design_dna_10_websites\
+│   ├── 01_Mobbin\dna.json
+│   ├── 02_Discord\dna.json
+│   ├── 03_Apple\dna.json
+│   ├── 04_Presentations_AI\dna.json
+│   ├── 05_Spline\dna.json
+│   ├── 06_Notion\dna.json
+│   ├── 07_Stripe\dna.json
+│   ├── 08_Circle\dna.json
+│   ├── 09_Pitch\dna.json
+│   └── 10_EZ_Agent_hireEZ\dna.json
+│
+├── edvique-context.md
+└── EDVIQUE-Standalone-Website-Prototype-v2.html
+```
+
+These names are the expected names based on the supplied project folder. The screenshot and DNA subfolder names may differ slightly. **Inspect the actual directory tree instead of assuming the example paths are exact.**
+
+### Required source files
+
+1. `edvique-context.md` — authoritative source for product purpose, roles, permissions, features, workflows, privacy boundaries, scope, and unresolved product decisions.
+
+2. `EDVIQUE-Standalone-Website-Prototype-v2.html` — authoritative source for the existing 32 screen definitions, stable screen IDs, titles, groups, role metadata, route destinations, page content, interactions, and current clickable flow.
+
+3. `Reference/` — the extracted visual screenshot library. The expected pack contains 80 screenshots: eight screenshots for each of ten reference websites. The exact nested folders and filenames must be discovered, not guessed.
+
+4. `design_dna_10_websites/` — ten independent `dna.json` files. Each describes one reference website's design system. JSON schemas may differ; inspect each according to its actual structure.
+
+If a supplementary design prompt or previous project note is present, it may be used as secondary guidance only. It must never override the product context or V2 prototype.
+
+### Non-destructive workspace rule
+
+- Treat the existing V2 HTML, context document, Reference folder, and DNA folder as read-only source assets.
+- Do not rename, overwrite, move, delete, or rewrite those source files.
+- Create the implementation in a new folder such as `E:\Edvique\frontend\`.
+- If `frontend/` already contains a project, inspect it before changing anything. Do not overwrite an existing project blindly. If necessary, create `frontend-v1/` or another clearly named new implementation folder and explain why.
+- Keep analysis and QA documents in the new implementation's `docs/` folder.
+
+---
+
+# 1. SOURCE-OF-TRUTH HIERARCHY
+
+Resolve decisions using this exact hierarchy:
+
+1. **Product behavior, roles, permissions, privacy, approved scope, and unresolved decisions:** `edvique-context.md`.
+2. **Exact screen inventory, stable IDs, titles, category/group assignments, route destinations, navigation, and prototype interactions:** the actual V2 HTML registry and code.
+3. **Visual inspiration and evidence:** all screenshots inside `Reference/` and all ten `dna.json` files.
+4. **Optional earlier prompts or previous visual experiments:** supporting context only.
+
+The screenshots are visual references, not product requirements. Never copy a reference website's features into EDVIQUE unless those features already exist in the product context or V2 prototype.
+
+The current grey/monochrome styling in V2 is not the final visual direction. Preserve its product architecture and behavior, not its placeholder styling.
+
+---
+
+# PHASE 1 — DEEP SOURCE, REFERENCE AND DESIGN ANALYSIS
+
+## 1.1 Inspect the complete project before coding
+
+Start by printing and reviewing the actual project directory tree.
+
+Then:
+
+- Read the complete `edvique-context.md`, not just its first few sections.
+- Read the V2 HTML from beginning to end. Inspect the actual `screens` registry, each screen's `id`, `group`, `role`, `title`, `url`, and `html` renderer.
+- Inspect the JavaScript functions and event delegation that implement navigation, role sessions, logo behavior, logout behavior, pricing, prototype actions, and screen switching.
+- Identify all existing screen-to-screen links and all important demo interactions.
+- Do not rely on this prompt's inventory alone if the actual V2 registry differs. Report the difference and use the V2 registry as the exact screen inventory.
+
+## 1.2 Verify the visual asset library
+
+Recursively enumerate the image files inside `Reference/`.
+
+Expected verification:
+
+- 10 reference website groups.
+- 8 screenshots per website.
+- 80 original screenshots in total.
+- 10 mandatory `Hero Section` screenshots, one from each website.
+
+Do not mistake thumbnails, contact sheets, extracted crops, duplicate copies, or generated preview images for original source screenshots. If the directory has duplicate or extra files, identify the original 80 by their actual paths and filenames. Report any missing or unreadable file rather than pretending it was inspected.
+
+**Inspect all 80 original screenshots at least once.** Use a contact sheet for comparison, then open each screenshot at a readable size. Full-page screenshots must be inspected in relevant readable sections. All ten hero screenshots are mandatory for the hero comparison.
+
+## 1.3 Deeply inspect all ten DNA JSON files
+
+Read every JSON completely. Do not assume a shared schema. Extract the actual values and fields that exist, including where available:
+
+- Brand, primary, secondary, accent, and semantic colors.
+- Canvas, surface, card, border, and muted colors.
+- Typography families, scales, weights, line heights, and letter spacing.
+- Header/navigation structure and dimensions.
+- Page max-width, grid, columns, spacing, and section rhythm.
+- Card styles, component composition, and content density.
+- Border width, radii, shadows, elevation, blur, and glass effects.
+- Gradients, background atmosphere, imagery, and illustration treatment.
+- Hover, active, focus, transitions, and motion patterns.
+
+For each JSON, record its exact file path and actual JSON key paths for important design decisions. Do not invent token values that are not in the source. Clearly distinguish observed reference tokens from EDVIQUE recommendations.
+
+## 1.4 Analyse the ten reference websites independently
+
+The pack contains ten different design identities. Treat them as independent design systems, not ingredients to combine indiscriminately.
+
+1. **Mobbin** — study editorial whitespace, centred headline composition, directory/filter cards, pricing hierarchy, bento rhythm, and concise CTA use.
+2. **Discord** — study community hierarchy, member/status grouping, activity cards, and strong state visibility only. Do not copy gaming identity, server features, voice rooms, or direct messages.
+3. **Apple** — study product clarity, controlled typography, product-preview composition, whitespace, and disciplined CTA hierarchy. Do not copy commerce navigation or storefront behavior.
+4. **Presentations.AI** — study AI input/composer hierarchy, process explanation, feature panels, and structured content previews. Do not turn EDVIQUE into a generic chat interface or a presentation builder.
+5. **Spline** — study focused editor/canvas composition, product preview, inspector-style hierarchy, and subtle dark showcase use where justified. Do not copy an entire dark 3D-editor aesthetic or add 3D features.
+6. **Notion** — study product-led storytelling, real workspace previews, clear information hierarchy, readable content density, and reusable content cards. Do not copy its product identity or exact layouts.
+7. **Stripe** — study KPI hierarchy, analytical cards, tables, metric grouping, chart readability, enterprise trust, and pricing comparisons. Do not copy financial/terminal concepts.
+8. **Circle** — study people-first discovery, institute/teacher profile cards, community proof, content organization, and community-first storytelling. Do not add a course marketplace, paid creator economy, or unrelated features.
+9. **Pitch** — study editor previews, workflow diagrams, preview collections, template-like content browsing, and controlled visual storytelling. Do not copy its slide-making product or import its palette wholesale.
+10. **EZ Agent / hireEZ** — study professional AI workflow storytelling, asymmetric hero composition, restrained atmospheric lighting, composer patterns, bento structure, and process visualization. Do not copy hiring terminology, recruitment workflows, or its full palette.
+
+For each website's Hero Section screenshot, compare:
+
+- Composition and alignment.
+- Headline size, line breaks, weight, and width.
+- Supporting text length and readability.
+- Primary and secondary CTA hierarchy.
+- Product preview or hero visual.
+- Color atmosphere and background treatment.
+- Navigation style.
+- Social proof or people imagery.
+- Whitespace and the beginning of the next section.
+
+Do not choose the final EDVIQUE direction because one site looks fashionable. Explain the fit for an education product with teachers, students, examination workflows, public discovery, and analytics.
+
+## 1.5 Use the earlier 32-screen JPG preview as an additional visual benchmark if available
+
+If a previous EDVIQUE 32-screen contact-sheet JPG exists in the workspace, inspect it. Use it as a consistency benchmark for the overall product family: clean light interface, restrained blue accent, pale cool-neutral backgrounds, strong legibility, disciplined top navigation, consistent Teacher/Student workspace shells, clean form cards, and clear dashboard/table layouts.
+
+Do not simply copy the small contact sheet as the screens themselves. Rebuild each screen as a real page with appropriate content density and detail. If the JPG is not present locally, follow the description above and prioritize the actual reference screenshots and DNA files.
+
+## 1.6 Produce a written evidence-based design audit
+
+Before coding, create:
+
+- `docs/SOURCE-INVENTORY.md`
+- `docs/REFERENCE-ANALYSIS.md`
+- `docs/DESIGN-DNA-COMPARISON.md`
+- `docs/DESIGN-DIRECTION.md`
+- `docs/SCREEN-REGISTRY.md`
+
+`REFERENCE-ANALYSIS.md` must include:
+
+- Actual screenshot counts and all ten exact hero filenames.
+- A concise comparison of all ten heroes.
+- Which other screenshots are Primary, Secondary, or Skip for this product.
+- Exact screenshot filenames and the visual feature worth learning.
+- The exact EDVIQUE screen IDs where each selected reference will be adapted.
+- A clear explanation of what must not be copied.
+
+`DESIGN-DNA-COMPARISON.md` must document each JSON's visual archetype, actual colors, typography, layout, surface language, relevant EDVIQUE applications, and what must not be copied.
+
+`DESIGN-DIRECTION.md` must propose one coherent EDVIQUE design system, not ten different themes. Include:
+
+- Proposed color tokens with HEX values and token roles.
+- Typography families and type scale.
+- Layout widths, grids, spacing, breakpoints, and density rules.
+- Card, panel, input, button, table, modal, badge, and navigation styles.
+- Shadow, border, radius, blur, and gradient rules.
+- Iconography and illustration approach.
+- Chart/status color logic.
+- Focus, hover, loading, empty, error, success, and disabled states.
+- Accessibility and responsive principles.
+
+For every important recommendation, use this structure:
+
+- **Reference:** exact screenshot filename and/or exact JSON path.
+- **Observed lesson:** the actual visual detail that is useful.
+- **EDVIQUE adaptation:** the exact screen IDs and how it will be adapted.
+- **Do not copy:** the reference-specific identity or unrelated feature to avoid.
+
+You must finish Phase 1 documentation and then continue directly to Phase 2. Do not wait for a separate approval turn.
+
+---
+
+# PHASE 2 — ARCHITECTURE AND IMPLEMENTATION OF ALL 32 UI SCREENS
+
+## 2.1 Recommended technology stack — use this unless the environment reveals a real blocker
+
+Build the front-end as a modern React application using:
+
+- **Next.js App Router** — primary framework and route/layout system.
+- **React** — UI components and client-side interaction.
+- **TypeScript** — strict typing for screen registry, roles, data models, component props, forms, and state.
+- **Tailwind CSS v4** — utility styling, driven by a custom EDVIQUE token system in CSS variables.
+- **shadcn/ui + Radix primitives selectively** — accessible component foundations only. Customize them heavily; do not accept a generic default shadcn theme as the design.
+- **Lucide React** — consistent icon family. Do not use emoji as the primary icon system.
+- **Zustand** — only for shared front-end demo state where it is genuinely useful, such as the test-creation flow, demo session state, and cross-screen demo actions. Keep state architecture simple.
+- **React Hook Form + Zod** — client-side form handling and validation where appropriate.
+- **Recharts** — for report/chart UI if it fits the chosen visual direction; simple charts may instead be custom SVG.
+- **Playwright** — browser-level route and interaction QA.
+- **Vitest + React Testing Library** — focused component and utility tests where useful.
+
+Use current stable, mutually compatible package versions. Before installing, check the official documentation and the installed Node.js/npm versions. Do not install canary, experimental, deprecated, or incompatible packages merely to follow an old tutorial.
+
+### Why this stack
+
+EDVIQUE has public marketing/discovery pages as well as authenticated, interaction-heavy Teacher and Student workspaces. Next.js App Router provides file-based routing, shared layouts, and a clean way to separate server-rendered public content from client-interactive workspace components. TypeScript helps keep 32 route definitions, roles, props, and domain-shaped mock data consistent. Tailwind CSS with custom variables allows rapid iteration without sacrificing a distinctive visual identity.
+
+Do not add a second routing system. In Next.js App Router, use the Next.js file-system route model; do not also install React Router.
+
+### Setup rule
+
+Create the new app in `E:\Edvique\frontend\` (or the safe new folder chosen after inspecting the workspace). Use the official current `create-next-app` CLI and select TypeScript, App Router, Tailwind CSS, ESLint, `src/` directory, and the `@/*` import alias when offered. Use npm unless the repository already uses another package manager.
+
+If the current environment or existing project structure makes Next.js genuinely unsuitable, explain the evidence and propose the smallest safe alternative. Do not silently switch frameworks.
+
+## 2.2 Architecture and folder organization
+
+Use a maintainable feature-oriented structure. A suitable starting point is:
+
+```text
+frontend/
+├── docs/
+│   ├── SOURCE-INVENTORY.md
+│   ├── REFERENCE-ANALYSIS.md
+│   ├── DESIGN-DNA-COMPARISON.md
+│   ├── DESIGN-DIRECTION.md
+│   ├── SCREEN-REGISTRY.md
+│   ├── ARCHITECTURE-DECISIONS.md
+│   └── QA-REPORT.md
+├── public/
+│   └── assets/
+├── src/
+│   ├── app/
+│   │   ├── (marketing)/
+│   │   ├── (auth)/
+│   │   ├── (shared)/
+│   │   ├── (teacher)/
+│   │   ├── (student)/
+│   │   ├── layout.tsx
+│   │   └── globals.css
+│   ├── components/
+│   │   ├── layout/
+│   │   ├── navigation/
+│   │   ├── ui/
+│   │   ├── feedback/
+│   │   └── data-display/
+│   ├── features/
+│   │   ├── auth/
+│   │   ├── institute/
+│   │   ├── explore/
+│   │   ├── community/
+│   │   ├── groups/
+│   │   ├── test-creator/
+│   │   ├── test-review/
+│   │   ├── test-export/
+│   │   ├── live-hosting/
+│   │   ├── exam-taking/
+│   │   ├── reports/
+│   │   ├── leaderboard/
+│   │   ├── notifications/
+│   │   └── student-profile/
+│   ├── data/
+│   │   ├── mock/
+│   │   └── fixtures/
+│   ├── lib/
+│   │   ├── services/
+│   │   ├── storage/
+│   │   ├── validation/
+│   │   └── utils/
+│   ├── stores/
+│   └── types/
+├── e2e/
+├── package.json
+└── README.md
+```
+
+Adjust the structure to the actual codebase if appropriate, but keep responsibilities separated. Avoid a giant `page.tsx`, one huge component, a single enormous CSS file, or duplicate screen implementations.
+
+## 2.3 Preserve the exact 32-screen inventory
+
+Create a typed central screen registry. The following 32 IDs, titles, groups and role values must be preserved exactly. Use the exact V2 HTML route destinations as the source for final URLs.
+
+### Public & Entry — 7 screens
+
+1. `landing` — Public Landing Page — `/`
+2. `pricing` — Plans & Pricing — `/pricing`
+3. `choose-role` — Choose Your Role — `/get-started`
+4. `teacher-login` — Teacher Login — `/teacher/login`
+5. `student-login` — Student Login — `/student/login`
+6. `teacher-signup` — Teacher Sign Up — `/teacher/signup`
+7. `student-signup` — Student Sign Up — `/student/signup`
+
+### Teacher Portal — 13 screens
+
+8. `institute-setup` — Create Institute Profile — `/teacher/create-institute`
+9. `teacher-home` — Teacher Dashboard — Home — `/teacher/home`
+10. `create-test` — Create Test — AI Test Creator — `/teacher/create-test`
+11. `test-review` — Test Structure & Review — `/teacher/create-test/review`
+12. `test-export` — Personalize, Finalize & Export — `/teacher/test/finalize`
+13. `host-setup` — Host Live Test — Session Setup — `/teacher/host/create`
+14. `host-live` — Live Session — Participants & Monitoring — `/teacher/host/session/123`
+15. `teacher-community` — Teacher Community Feed — `/teacher/community`
+16. `group-detail` — Group / Batch Space — `/groups/class10-math`
+17. `join-requests` — Institute Join Requests — `/teacher/students/requests`
+18. `teacher-reports` — Teacher Reports & Class Analytics — `/teacher/reports`
+19. `teacher-report-detail` — Teacher — Individual Student Report — `/teacher/reports/student-a`
+20. `institute-manage` — Institute Profile & Settings — `/teacher/institute`
+
+**Important metadata nuance:** `group-detail` belongs to the **Teacher Portal** group in the V2 registry, while its internal `role` value is **`shared`**. Preserve both exactly. Do not move this screen into the Shared Discovery group and do not change its role.
+
+### Shared Discovery & Community — 4 screens
+
+21. `explore` — Explore — Institute Discovery — `/explore`
+22. `institute-public` — Public Institute Profile — `/@northstarlearn`
+23. `teacher-public` — Public Teacher Profile — `/@teachername`
+24. `notifications` — Notifications Center — `/notifications`
+
+### Student Portal — 8 screens
+
+25. `student-home` — Student Dashboard — Home Feed — `/student/home`
+26. `student-community` — Student Community — Following & Groups — `/student/community`
+27. `student-tests` — My Tests — Available & Previous — `/student/tests`
+28. `join-exam` — Join Examination — `/join/EDV-7K4P2`
+29. `exam-room` — Student Examination Room — `/exam/attempt/123`
+30. `student-report` — My Report — Private Performance — `/student/reports/123`
+31. `leaderboard` — Leaderboard & Shared Performance — `/student/leaderboard`
+32. `student-profile` — Student Profile & History — `/student/profile`
+
+Totals must remain: **7 Public & Entry + 13 Teacher Portal + 4 Shared Discovery & Community + 8 Student Portal = 32**.
+
+These route paths are normalized from the exact destinations in the V2 prototype. Do not create additional registered full-page screens. Use modals, drawers, tabs, toast messages, inline states, and confirmation dialogs for secondary interactions.
+
+## 2.4 Global application shell and navigation
+
+Preserve the V2 intent and product context.
+
+### Public visitor state
+
+Global navigation provides:
+
+- EDVIQUE logo → landing.
+- Explore → `explore`.
+- Pricing → `pricing`.
+- For Teachers → `teacher-login`.
+- For Students → `student-login`.
+- Log in → `choose-role`.
+- Get started → `choose-role`.
+
+### Teacher state
+
+Global destinations:
+
+- Home → `teacher-home`.
+- Explore → `explore`.
+- Create Test → `create-test`.
+- Host Exam → `host-setup`.
+- Community → `teacher-community`.
+- Reports → `teacher-reports`.
+- Pricing → `pricing`.
+- Notifications → `notifications`.
+- Institute → `institute-manage`.
+- Log out → public `landing`.
+
+Preserve the Teacher workspace sidebar and its Student Management / Join Requests destination. Do not confuse or collapse the global nav and the inner workspace sidebar.
+
+Teacher logo → `teacher-home` while Teacher demo session is active.
+
+### Student state
+
+Global destinations:
+
+- Home → `student-home`.
+- Explore → `explore`.
+- Community → `student-community`.
+- My Tests → `student-tests`.
+- My Reports → `student-report`.
+- Leaderboard → `leaderboard`.
+- Pricing → `pricing`.
+- Notifications → `notifications`.
+- Profile → `student-profile`.
+- Log out → public `landing`.
+
+Student logo → `student-home` while Student demo session is active.
+
+### Responsive navigation
+
+- Desktop: retain a clear global header and role-specific workspace sidebar where appropriate.
+- Tablet: reduce sidebar width or convert it to a collapsible drawer without losing destinations.
+- Mobile: compact top bar plus accessible bottom navigation for primary destinations; expose secondary items through a clearly labelled More/menu drawer. Respect the V2 destinations and product context. Do not invent extra mobile-only pages.
+- Show a clear active-route state, keyboard focus, hover, pressed, disabled, and loading states.
+
+## 2.5 Screen-specific UI requirements
+
+Build the screens as complete page layouts with real content hierarchy, not empty placeholders. Reuse the design system, but do not make all 32 screens identical card grids.
+
+### Public & Entry
+
+**`landing`**
+
+- Premium product-led hero explaining EDVIQUE's education/examination ecosystem.
+- Clear Teacher and Student CTAs plus Explore.
+- A high-quality product preview representing the actual EDVIQUE workflows and interface—not an abstract chatbot or unrelated AI visual.
+- Four pillars: CREATE, CONNECT, CONDUCT, ANALYZE.
+- A concise how-it-works sequence.
+- Teacher/Institute value section and Student value section.
+- Community/discovery preview.
+- Pricing preview using the existing plans.
+- Strong final CTA and complete, restrained footer.
+
+**`pricing`**
+
+- Existing Starter, Plus and Pro plans, existing prices, credits, plan limits, trial detail, monthly/yearly switch, savings, and comparison table exactly as represented in the V2 prototype.
+- Keep capacity targets and proposed prices labelled appropriately; do not present a target as a guaranteed production capacity.
+- No checkout screen or live payment simulation.
+
+**`choose-role`**
+
+- Two clear role cards: Teacher and Student.
+- Distinct value statements and correct login/signup links.
+- No additional roles.
+
+**`teacher-login` and `student-login`**
+
+- Visually related forms with role-appropriate headings and context.
+- Clear email/username and password fields, show/hide password, Remember me if retained, validation, helpful errors, login loading state, and link to the matching signup.
+- A recovery affordance may be an inline placeholder state only; do not create a Forgot Password page.
+- Never imply that a Student has Teacher or Institute management permissions.
+
+**`teacher-signup` and `student-signup`**
+
+- Clear and distinct account creation forms with labels, validation, password visibility, strength guidance if appropriate, and inline success/demo state.
+- Teacher signup continues to `institute-setup`.
+- Student signup continues to `student-home`.
+- Institute creation must never appear in Student signup.
+
+### Teacher Portal
+
+**`institute-setup`**
+
+- Institute name, unique handle, banner, logo/profile image, bio, location, and optional website/contact/subjects where already present in the product brief or V2.
+- Show a visual profile preview.
+- Save/continue as a demo action, then route to `teacher-home`.
+- Do not invent multi-admin roles or verification procedures.
+
+**`teacher-home`**
+
+- Operational Teacher dashboard, not a marketing page.
+- Separate metrics for students, published tests, upcoming sessions and join requests.
+- Quick create/host/report actions.
+- Upcoming examinations and authorized recent activity.
+- Clear path to join requests and Institute management.
+- Avoid unrelated CRM, billing or recruitment metrics.
+
+**`create-test`**
+
+- A multi-step content-to-test workflow, not one generic AI chat prompt.
+- Accept UI for PDF, images, Markdown, plain text, and YouTube video script as supported in the context.
+- Show selected file names, file size/type, remove/replace state, pasted text, subject/topic, and upload validation in demo mode.
+- Question format selection: MCQ, short answer, long answer, matching, puzzles, and true/false.
+- Difficulty and structure controls where appropriate.
+- Simulated processing states: uploading, extracting, identifying topics, generating, complete, and error/retry.
+- Simulated generation is clearly labelled as demo data; do not claim a real AI engine is connected.
+
+**`test-review`**
+
+- Question list with type, topic, difficulty, marks, answer/options and editing affordances.
+- Add, edit, duplicate or remove demo questions if these actions fit the existing V2 workflow.
+- Editable distribution/marks/difficulty controls.
+- Show question count and total marks updating from state where practical.
+- Teacher review must remain explicit before finalization.
+
+**`test-export`**
+
+- Institute branding, paper theme, title, instructions, logo selection placeholder and a convincing live paper preview.
+- Existing PDF/HTML export and share/publish/host choices.
+- Export buttons may generate a clearly labelled demo file or show a prototype toast if no export implementation is included.
+- Do not add a template marketplace, credits store or checkout.
+
+**`host-setup`**
+
+- Select an existing test.
+- Session name.
+- Public/private access.
+- Start now or schedule later.
+- Start date/time.
+- Allow late joining and a provisional grace-period control.
+- Time-limited / no-time-limit and duration.
+- Preserve the unresolved question of whether late entrants receive full duration or remaining time; label it as pending/configurable instead of deciding it.
+- Client form validation and a clear review/publish demo action.
+
+**`host-live`**
+
+- Session title, session ID/link with copy affordance, schedule, and visible session state.
+- Separate counts for registered/invited, joined, in progress, and submitted participants.
+- Clear participant status table with status labels and icons; do not rely on color alone.
+- Demo refresh/state update and close-session confirmation.
+- No chat, voice, anti-cheat or camera-monitoring feature.
+
+**`teacher-community`**
+
+- Professional education-focused feed for posts, test announcements and upcoming exams.
+- Post composer with validation, publish demo state, reactions/likes, share affordance, and related groups.
+- No private one-to-one messaging.
+
+**`group-detail`**
+
+- Group identity, member count, permitted group posts, test distribution, upcoming test announcement and reactions.
+- Preserve group-detail's Teacher Portal group and `role: shared` metadata.
+- Do not add an unapproved group-creation wizard.
+
+**`join-requests`**
+
+- Scannable pending request list with Student identity, handle, date, Accept and Reject actions.
+- Update status locally after action and show a confirmation/toast.
+- Follow and Join remain separate concepts.
+- Do not invent approval tiers or verification rules.
+
+**`teacher-reports`**
+
+- Authorized class/test analytics, participant/submission summary, average score, score distribution, filters and student records.
+- Charts must have labels, legends, appropriate number formatting, readable axes and accessible non-color cues.
+- All data is seeded demo data.
+
+**`teacher-report-detail`**
+
+- Authorized individual student report.
+- Include score, accuracy, correct/incorrect/unanswered, duration, topic performance, question-level selected/correct answer, marks and timing where represented by the product context.
+- Keep this private Teacher-authorized information. Never show another Student's private data on a public profile or Student-facing shared screen.
+
+**`institute-manage`**
+
+- Editable Institute identity and branding.
+- Show profile views, followers, joined students and published tests as separate metrics.
+- Do not define how profile views are counted or invent verification.
+
+### Shared Discovery & Community
+
+**`explore`**
+
+- Search by Institute, Teacher, handle, and relevant profile/category fields.
+- Filters for location, subject/course and profile category; verification filter only as an explicitly provisional state if no verification system exists.
+- Useful profile cards with identity, short description, location and permitted metrics.
+- Follow and Request to Join must be separate actions.
+- Public visitors may browse public material without logging in, but personalized actions require the appropriate demo role state.
+
+**`institute-public`**
+
+- Cover banner, Institute logo, name/handle, bio, location, subject/course information and separate public metrics.
+- Permitted public posts, selected tests/previews, and upcoming examinations.
+- Follow and Request to Join must be visually distinct.
+- Never expose private student reports, answers, weak topics, or member-only details.
+
+**`teacher-public`**
+
+- Teacher identity, display name/handle, subjects, bio, followers, permitted public activity, selected tests, and linked Institute if available.
+- No invented credentials or verified status.
+
+**`notifications`**
+
+- In-app notification categories from the context: social/follow, community/group, tests, schedule/reminders, join request updates, and result/report release.
+- Read/unread states, mark as read and mark all read demo interactions.
+- No new notification-preferences screen or unapproved delivery provider.
+
+### Student Portal
+
+**`student-home`**
+
+- Student home feed with followed Institute/Teacher content, available tests, group updates, upcoming examinations, and personal next steps.
+- Do not show Teacher-only controls or analytics.
+
+**`student-community`**
+
+- Following feed, permitted groups, educational posts, published tests, likes/reactions, and relevant group links.
+- No private one-to-one messaging.
+
+**`student-tests`**
+
+- Available, upcoming, attempted and previous tests.
+- Search/filter/tabs and status labels.
+- Clear action to open `join-exam` for eligible tests or personal report for completed attempts.
+
+**`join-exam`**
+
+- Session code/link entry, relevant test/session identity, instructions, and eligibility/demo state.
+- Show clear access/late-entry result states without pretending to verify a real user on a server.
+- Continue to `exam-room` only in the eligible demo state.
+
+**`exam-room`**
+
+- Focused examination interface optimized for concentration and readability.
+- Exam title/instructions, timer if time-limited, question content, options/input suited to question type, previous/next navigation, question palette, answered/unanswered/review states, mark-for-review, save/demo state and submit confirmation.
+- Provide keyboard-friendly controls, visible progress, clear selected-answer states, and a calm, low-distraction background.
+- If a countdown is shown, label it as a front-end prototype timer; a production timer must be server-authoritative.
+- Do not add proctoring, camera, anti-cheat or identity-verification features.
+- There is no dedicated exam-taking UI screenshot in the 80 references. Design this screen from the actual EDVIQUE examination requirements and the unified design system rather than forcing a marketing-page reference onto it.
+
+**`student-report`**
+
+- Student's own private report: score, percentage, accuracy, correct/incorrect/unanswered, time, topic performance, question-wise review, previous personal attempts and positive motivational feedback where appropriate.
+- Never show private answers or weak-topic details belonging to other students.
+
+**`leaderboard`**
+
+- Show only permitted shared/public score, rank, completion status and other explicitly shared fields.
+- Tie-breaker and leaderboard scope are unresolved; do not present a final ranking policy as a settled product rule.
+- Make the scope/session context visible.
+
+**`student-profile`**
+
+- Basic profile details: display name, username where supported, picture, bio and settings already described in context.
+- Personal previous test history.
+- Delete local history with confirmation. Explain that deleting browser-local history is not the same as deleting authoritative server-side submitted exam records.
+- Do not provide Institute creation controls.
+
+## 2.6 Make the UI genuinely interactive
+
+Every visible control must have a meaningful action. No dead buttons, decorative inputs pretending to work, or links that lead to `#` without an explanation.
+
+At minimum implement these front-end demo behaviors:
+
+- All 32 routes load directly by URL and navigate correctly through links.
+- Public/Teacher/Student navigation and active states update correctly.
+- Public logo returns to landing; Teacher/Student logo returns to the corresponding home page when demo role state is active.
+- Logout clears the demo role and returns to public landing.
+- Teacher signup → Institute setup → Teacher home.
+- Student signup → Student home.
+- Login forms validate and create a demo role session; label this clearly as a prototype.
+- Pricing monthly/yearly toggle updates all relevant prices and savings.
+- Search and filters update Explore results.
+- Follow/unfollow updates local demo state; Join creates a separate request state.
+- Join-request Accept/Reject updates the visible row state.
+- Community composer validates and adds a demo post; reactions visibly toggle.
+- Test creator steps forward/backward; file selection shows selected files; upload/AI processing states are simulated; generated mock questions flow to review.
+- Test review edits update local demo data and totals where practical.
+- Test export theme controls update the preview; PDF/HTML/share buttons show a meaningful demo response or produce a clearly labelled demo artifact.
+- Host setup validates configuration and leads to host-live with a demo session ID.
+- Host-live copy link, refresh and close-session controls work locally.
+- Student test selection opens join-exam; eligible flow opens exam-room.
+- Exam room supports answer selection, question navigation, mark for review, timer display when configured, and submit confirmation; submission leads to student-report.
+- Notifications can be marked read/unread.
+- Profile form updates the local preview/state.
+- Delete local history requires confirmation and updates only the local demo store.
+- All modal/drawer/popover states can be dismissed by close control and Escape where appropriate.
+
+Persist only harmless demo state in browser storage when useful. Use seeded mock data and a clear mock-service layer. Do not imply this is production persistence.
+
+---
+
+# PHASE 3 — RESPONSIVE POLISH, BROWSER QA AND DELIVERY
+
+## 3.1 Responsive requirements
+
+Test and refine at these viewport widths at minimum:
+
+- Desktop: 1440 × 900 and 1280 × 800.
+- Tablet: 768 × 1024.
+- Mobile: 390 × 844 and 360 × 800.
+
+Check all 32 routes at least at desktop width. Check all page categories and the most complex forms/tables/exam screen at tablet and mobile. No horizontal overflow, clipped primary actions, unreadable tables, broken nav, overlapping modals, or inaccessible touch targets.
+
+Responsive behavior must be intentional:
+
+- Desktop dashboard: global nav + workspace sidebar + content area, with right-side context panel only where useful.
+- Tablet dashboard: collapsible sidebar/drawer and adaptive multi-column layouts.
+- Mobile dashboard: compact top bar and bottom navigation for key destinations; stack content cards and forms; keep tables usable with responsive columns or horizontal scroll within their container.
+- Mobile exam: question content first, question palette accessible in a drawer or expandable panel, fixed/sticky footer controls where suitable, no obstructive navigation.
+
+## 3.2 Accessibility and finish quality
+
+- Use semantic HTML and correct heading hierarchy.
+- Every form control has a persistent label; placeholders are not labels.
+- All interactive controls work with keyboard.
+- Visible focus indicator and logical tab order.
+- Sufficient contrast for text, borders, disabled controls, and status labels.
+- Do not rely on color alone for status or chart meaning.
+- Add alt text or decorative-empty alt attributes appropriately.
+- Respect `prefers-reduced-motion`.
+- Buttons have clear accessible names and loading/disabled states.
+- Modals manage focus and close with Escape.
+- Charts include a readable summary or table alternative.
+
+## 3.3 Required automated checks
+
+Run and record:
+
+1. Dependency installation with no unresolved peer dependency conflicts.
+2. `npm run lint` (or the configured lint script).
+3. `npx tsc --noEmit` or the configured strict TypeScript check.
+4. `npm run build`.
+5. Playwright smoke test for all 32 route URLs.
+6. Playwright tests for the main Teacher and Student flows.
+7. Browser console check for uncaught errors and failed local asset loads.
+8. Responsive checks at the stated widths.
+
+If a check cannot run because a browser/runtime/dependency is unavailable, state that specifically. Never claim a test passed if it was not run.
+
+## 3.4 Capture a full 32-screen preview sheet
+
+Generate browser screenshots of all 32 routes using the built application. Create a contact sheet with screen ID labels so the whole product can be visually audited in one image. Save it in the project, for example:
+
+`frontend/docs/EDVIQUE-32-SCREEN-PREVIEW.jpg`
+
+Also save selected full-size previews for:
+
+- landing
+- teacher-home
+- create-test
+- teacher-reports
+- exam-room
+- student-home
+- mobile landing
+- mobile exam-room
+
+Do not create the contact sheet by drawing a mockup or using screenshots as the actual UI. It must be generated from the real running app.
+
+## 3.5 Final documentation and handoff
+
+Create/update:
+
+- `README.md` with exact setup, run, build and test commands.
+- `docs/ARCHITECTURE-DECISIONS.md` explaining the framework, route/layout structure, mock services, state approach and future backend seam.
+- `docs/QA-REPORT.md` with all executed checks, results, unresolved issues and screenshots.
+- `docs/SCREEN-REGISTRY.md` listing all 32 IDs, titles, categories, role metadata and actual route paths.
+
+The final handoff must tell the user:
+
+- Where the frontend project folder is.
+- Which stack was selected and why.
+- How to run it locally (`npm install`, `npm run dev`).
+- The local development URL printed by the dev server.
+- How to build it (`npm run build`).
+- Where the 32-screen contact sheet and QA report are saved.
+- What interactions are functional as front-end demo behavior.
+- What remains unimplemented because backend/AI/auth/payment integrations are intentionally out of scope.
+
+---
+
+# 4. VISUAL QUALITY RULES — NON-NEGOTIABLE
+
+The end result must feel deliberately art-directed.
+
+- Never use a default template and merely replace the logo/text.
+- Do not let shadcn/ui defaults dictate the visual identity.
+- Do not make every screen a white page with a heading and a 3-column card grid.
+- Do not use random gradients on every card, excessive glassmorphism, giant rounded pills, excessive shadows, or decorative blobs without a product reason.
+- Avoid emoji icons. Use a consistent icon family and consistent stroke weight.
+- Use a strong typography hierarchy, disciplined widths, balanced negative space, clear grouping, and intentional density.
+- Public marketing pages should feel editorial and product-led. Workspaces should feel efficient and calm. Exam-taking should feel focused. Reports should feel analytical and trustworthy. Community/discovery should feel human and education-centred.
+- Reuse components without flattening differences between screens.
+- Make all empty, loading, success, warning, error, and disabled states feel designed—not browser defaults.
+- Use fictional sample names and clearly illustrative metrics. Never present fabricated sample metrics as real users or production results.
+- Do not use reference brands' logos, text, or exact screen copies. Learn composition and component patterns; create EDVIQUE's own visual language.
+- The UI should remain readable and fast. Animation should communicate state or hierarchy, not distract.
+
+---
+
+# 5. PRODUCT BOUNDARIES AND UNRESOLVED DECISIONS
+
+Preserve these rules across every screen:
+
+- Two primary authenticated roles only: Teacher and Student. Public visitor is a browsing state, not a new account role.
+- Only Teachers can create and manage Institute profiles. Students cannot create Institutes.
+- The four pillars remain CREATE, CONNECT, CONDUCT, ANALYZE.
+- The 11 product modules remain the approved functional scope.
+- No private one-to-one messaging. Community and groups remain education-focused.
+- Student private report/answers/weak-topic data are private. Other Students see only permitted shared information. Authorized Teachers see the complete reports within their authorized Institute/session scope.
+- Following an Institute and requesting to join it are separate actions.
+- The generated test content and a live exam session are separate entities/workflows.
+- Student local history and authoritative server-side submitted exam records are distinct.
+- Do not claim real authentication, authorization, persistence, AI generation, file processing, payments, live hosting, notifications, or server timers in a UI-only build.
+
+Do not silently resolve these open decisions. Keep them configurable, marked as provisional, or note them in the relevant UI/docs:
+
+1. Whether Institute joining always requires approval or may be automatic.
+2. Whether guest/name-based exam entry is enabled.
+3. Whether a late entrant receives full test duration or remaining session time.
+4. Exact subjective/long-answer grading workflow and manual grading requirements.
+5. Leaderboard scope, tie-breakers and privacy defaults.
+6. Exact friends' report fields and whether sharing is opt-in.
+7. Email/browser/mobile push channels and user notification preferences.
+8. Relationship between authoritative server records and deletable local history.
+9. Institute verification rules and profile-view counting rules.
+10. Exact public test-preview scope.
+11. Authentication provider and production permission implementation.
+
+---
+
+# 6. EXECUTION DISCIPLINE
+
+1. Start by inspecting the actual files and folder tree.
+2. Verify the 32-screen V2 registry and all reference assets.
+3. Complete Phase 1 evidence documents before writing application UI code.
+4. Select the recommended stack and record the decision.
+5. Implement the full 32-screen responsive front end in Phase 2.
+6. Complete Phase 3 QA, browser tests, contact sheet and documentation.
+7. Keep original source files untouched.
+8. Do not stop after creating a plan or design report. Continue through implementation and QA.
+9. Do not ask the user to make design choices that can be resolved by evidence from the supplied references. Make a considered recommendation and document it.
+10. Do not invent facts when a supplied source is missing or ambiguous. Record the gap and choose a safe neutral UI treatment.
+11. Do not claim completion until the code builds and the routes and main workflows have been tested.
+12. At the end, provide a concise but honest delivery summary with paths and test results.
+
+**Final objective:** Deliver an exceptionally polished, original EDVIQUE front-end application with exactly 32 traceable screens, coherent visual design drawn from the supplied reference evidence, real navigation and demo interactions, responsive behavior, and a clean foundation for future backend integration. The architecture and product boundaries are fixed; elevate the UI without changing the product.
